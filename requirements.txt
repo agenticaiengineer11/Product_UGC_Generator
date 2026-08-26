@@ -1,0 +1,14 @@
+langchain
+langchain-core
+langchain-groq
+
+python-dotenv
+pydantic
+pydantic-settings
+
+fastapi
+uvicorn[standard]
+httpx
+Pillow
+python-multipart
+pytest
