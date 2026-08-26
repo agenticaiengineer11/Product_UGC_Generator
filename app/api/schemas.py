@@ -110,3 +110,46 @@ class UGCPromptProfile(BaseModel):
         default_factory=list,
         description="Other important requirements from the user's prompt."
     )
+
+class UGCScene(BaseModel):
+    scene_number: int = Field(
+        description="Sequential scene number."
+    )
+
+    duration_seconds: int = Field(
+        description="Duration of this scene in seconds."
+    )
+
+    purpose: str = Field(
+        description="Purpose of the scene in the overall UGC video."
+    )
+
+    visual_action: str = Field(
+        description="What the viewer should see happening in this scene."
+    )
+
+    dialogue: str = Field(
+        description="Spoken dialogue for this scene."
+    )
+
+
+class UGCScript(BaseModel):
+    title: str = Field(
+        description="Short title for the UGC video."
+    )
+
+    total_duration_seconds: int = Field(
+        description="Total duration of the complete video."
+    )
+
+    hook: str = Field(
+        description="The opening hook used to capture attention."
+    )
+
+    scenes: list[UGCScene] = Field(
+        description="Ordered list of scenes in the UGC video."
+    )
+
+    call_to_action: str = Field(
+        description="Final call to action."
+    )
