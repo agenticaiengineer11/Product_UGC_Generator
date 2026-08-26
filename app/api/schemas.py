@@ -53,3 +53,60 @@ class ProductProfile(BaseModel):
             "consistent when generating the product in video."
         )
     )
+
+class UGCPromptProfile(BaseModel):
+    platform: str = Field(
+        description="Target social media platform for the video."
+    )
+
+    duration_seconds: int = Field(
+        description="Requested video duration in seconds."
+    )
+
+    video_style: str = Field(
+        description="Requested visual/content style, such as UGC, testimonial, demo, or lifestyle."
+    )
+
+    tone: str = Field(
+        description="Desired communication tone, such as natural, energetic, friendly, or professional."
+    )
+
+    actor: str | None = Field(
+        default=None,
+        description="Requested actor or presenter characteristics."
+    )
+
+    environment: str | None = Field(
+        default=None,
+        description="Requested location or environment."
+    )
+
+    hook_required: bool = Field(
+        default=True,
+        description="Whether the video should begin with a strong hook."
+    )
+
+    product_demonstration: bool = Field(
+        default=True,
+        description="Whether the product should be demonstrated."
+    )
+
+    benefits_focus: list[str] = Field(
+        default_factory=list,
+        description="Benefits or selling points requested by the user."
+    )
+
+    call_to_action: str | None = Field(
+        default=None,
+        description="Requested call to action."
+    )
+
+    visual_requirements: list[str] = Field(
+        default_factory=list,
+        description="Specific visual requirements mentioned by the user."
+    )
+
+    additional_requirements: list[str] = Field(
+        default_factory=list,
+        description="Other important requirements from the user's prompt."
+    )
