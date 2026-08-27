@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     debug: bool = True
 
     groq_api_key: str
+    xai_api_key: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

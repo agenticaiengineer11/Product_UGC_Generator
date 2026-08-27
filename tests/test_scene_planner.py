@@ -9,7 +9,7 @@ def test_scene_planner():
     image_analyzer = ImageAnalyzer()
 
     product = image_analyzer.analyze(
-        "tests/sample_product.jpg"
+        "tests/sample_product.jpg.jpeg"
     )
 
     prompt_analyzer = PromptAnalyzer()
