@@ -3,7 +3,7 @@ from langchain_core.messages import HumanMessage
 from app.api.schemas import (
     ProductProfile,
     UGCScript,
-    VideoScene,
+    VideoSceneList,
 )
 from models.llm import llm
 
@@ -21,14 +21,14 @@ class ScenePlanner:
         self,
         product: ProductProfile,
         script: UGCScript,
-    ) -> list[VideoScene]:
+    ) -> VideoSceneList:
 
         message = HumanMessage(
             content=f"""
 You are a professional UGC video scene planner.
 
-Create detailed production specifications for every
-scene in the provided UGC script.
+Your task is to convert the provided UGC script into
+detailed production specifications for every scene.
 
 PRODUCT PROFILE:
 {product.model_dump_json(indent=2)}
@@ -36,61 +36,78 @@ PRODUCT PROFILE:
 UGC SCRIPT:
 {script.model_dump_json(indent=2)}
 
-IMPORTANT PRODUCT CONSISTENCY RULES:
+=============================
+PRODUCT CONSISTENCY
+=============================
 
-1. The product must remain visually consistent with
-   the Product Profile in every scene.
+The product shown in the generated video must remain
+visually consistent with the reference product.
 
-2. Never change the product's:
-   - identity
-   - shape
-   - proportions
-   - primary colors
-   - visible branding
-   - visible text
-   - important physical characteristics
+Preserve:
 
-3. Do not invent product features.
+- Product identity
+- Shape
+- Proportions
+- Primary colors
+- Material appearance
+- Visible branding
+- Visible text
+- Important physical characteristics
 
-4. Do not change the product into another object.
+Do not:
 
-5. If the product is visible, explicitly describe how
-   it should appear.
+- Change the product into another object
+- Invent product features
+- Add unnecessary accessories
+- Change the product's colors
+- Change its physical structure
+- Add fictional branding
+- Add fictional text
 
-6. Product consistency is more important than adding
-   unnecessary visual creativity.
+If the product is visible in a scene, explicitly describe
+how its appearance must be preserved.
 
-SCENE PLANNING REQUIREMENTS:
+=============================
+SCENE PLANNING
+=============================
 
-For every script scene determine:
+For EVERY scene, specify:
 
-- subject
-- environment
-- product presence
-- actor action
-- product interaction
-- camera shot
-- camera movement
-- lighting
-- visual style
-- dialogue
-- product consistency constraints
-- negative visual constraints
+1. Scene number
+2. Duration
+3. Purpose
+4. Subject
+5. Environment
+6. Product presence
+7. Actor action
+8. Product interaction
+9. Camera shot
+10. Camera movement
+11. Lighting
+12. Visual style
+13. Dialogue
+14. Product consistency constraints
+15. Negative visual constraints
 
-Make the scenes feel like authentic smartphone-shot
-UGC content rather than a traditional studio commercial.
+The video should feel like authentic smartphone-shot
+UGC content.
 
-Use realistic human actions and natural camera movement.
+Use realistic human movements.
 
-Keep each scene's visual specification consistent
-with the overall script.
+Use natural camera movement.
 
-Return the scenes as a list of VideoScene objects.
+Keep the same actor, environment, visual style,
+and product appearance consistent across scenes.
+
+Do not introduce visual details that contradict the
+Product Profile.
+
+Return the result using the VideoSceneList schema.
 """
         )
 
         structured_model = self.model.with_structured_output(
-            list[VideoScene]
+            VideoSceneList
         )
 
         response = structured_model.invoke([message])
