@@ -153,3 +153,71 @@ class UGCScript(BaseModel):
     call_to_action: str = Field(
         description="Final call to action."
     )
+
+class VideoScene(BaseModel):
+    scene_number: int = Field(
+        description="Sequential scene number."
+    )
+
+    duration_seconds: int = Field(
+        description="Duration of the scene in seconds."
+    )
+
+    purpose: str = Field(
+        description="Purpose of the scene in the overall video."
+    )
+
+    subject: str = Field(
+        description="Main person or subject visible in the scene."
+    )
+
+    environment: str = Field(
+        description="Environment or location where the scene takes place."
+    )
+
+    product_presence: str = Field(
+        description="How and where the product appears in the scene."
+    )
+
+    actor_action: str = Field(
+        description="Specific action performed by the actor."
+    )
+
+    product_interaction: str = Field(
+        description="How the actor interacts with the product."
+    )
+
+    camera_shot: str = Field(
+        description="Camera framing or shot type."
+    )
+
+    camera_movement: str = Field(
+        description="Camera movement during the scene."
+    )
+
+    lighting: str = Field(
+        description="Lighting characteristics."
+    )
+
+    visual_style: str = Field(
+        description="Visual style of the scene."
+    )
+
+    dialogue: str = Field(
+        description="Dialogue spoken during the scene."
+    )
+
+    product_consistency: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Specific product characteristics that must remain "
+            "consistent with the reference product image."
+        )
+    )
+
+    negative_constraints: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Visual elements or changes that must be avoided."
+        )
+    )
