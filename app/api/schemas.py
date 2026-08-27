@@ -207,17 +207,22 @@ class VideoScene(BaseModel):
         description="Dialogue spoken during the scene."
     )
 
-    product_consistency: list[str] = Field(
-        default_factory=list,
+    product_consistency_constraints: str = Field(
         description=(
-            "Specific product characteristics that must remain "
-            "consistent with the reference product image."
+            "Detailed requirements for keeping the product "
+            "visually consistent with the reference image."
         )
     )
 
-    negative_constraints: list[str] = Field(
-        default_factory=list,
+    negative_visual_constraints: str = Field(
         description=(
-            "Visual elements or changes that must be avoided."
+            "Visual elements, modifications, or mistakes "
+            "that must be avoided."
         )
+    )
+
+
+class VideoSceneList(BaseModel):
+    scenes: list[VideoScene] = Field(
+        description="Ordered list of all planned video scenes."
     )
