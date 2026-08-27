@@ -9,8 +9,9 @@ def test_scene_planner():
     image_analyzer = ImageAnalyzer()
 
     product = image_analyzer.analyze(
-        "tests/sample_product.jpg.jpeg"
+        "tests/sample_product.jpg"
     )
+
     prompt_analyzer = PromptAnalyzer()
 
     user_prompt = """
@@ -29,6 +30,7 @@ def test_scene_planner():
     requirements = prompt_analyzer.analyze(
         user_prompt
     )
+
     script_agent = ScriptAgent()
 
     script = script_agent.generate(
@@ -38,17 +40,16 @@ def test_scene_planner():
 
     scene_planner = ScenePlanner()
 
-    scenes = scene_planner.plan(
+    scene_list = scene_planner.plan(
         product=product,
         script=script,
     )
 
     print("\n========== VIDEO SCENES ==========\n")
 
-    for scene in scenes:
-        print(
-            scene.model_dump_json(indent=2)
-        )
+    print(
+        scene_list.model_dump_json(indent=2)
+    )
 
 
 if __name__ == "__main__":
