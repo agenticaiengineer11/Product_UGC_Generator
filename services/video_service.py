@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from models.video import VideoModel
-from models.local_video import LocalTestVideoModel
+from models.local_vedio import LocalTestVideoModel
 
 
 class VideoGenerationService:
