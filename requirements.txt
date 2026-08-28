@@ -12,3 +12,5 @@ httpx
 Pillow
 python-multipart
 pytest
+opencv-python
+numpy

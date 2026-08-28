@@ -1,10 +1,26 @@
-from xai_sdk import Client
+from abc import ABC, abstractmethod
+from pathlib import Path
 
-from config.settings import settings
 
+class VideoModel(ABC):
+    """
+    Abstract interface for video generation.
 
-video_client = Client(
-    api_key=settings.xai_api_key,
-)
+    Any video provider used by the project should implement
+    this interface.
+    """
 
-VIDEO_MODEL = "grok-imagine-video-1.5"
+    @abstractmethod
+    def generate(
+        self,
+        image_path: str | Path,
+        prompt: str,
+        output_path: str | Path,
+        duration: int = 5,
+        resolution: str = "720p",
+        aspect_ratio: str = "9:16",
+    ) -> Path:
+        """
+        Generate a video from an image and prompt.
+        """
+        raise NotImplementedError
